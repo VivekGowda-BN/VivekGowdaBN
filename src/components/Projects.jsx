@@ -7,8 +7,24 @@ import './Projects.css';
    ───────────────────────────────────────────────────────────── */
 const PROJECTS = [
   {
+    id: 'swarhub',
+    title: 'SwarHub',
+    subtitle: 'Version Control for Musicians',
+    description:
+      'Record a riff, try a new chorus on a branch, and compare takes in your browser.',
+    stack: [
+      { name: 'React', icon: 'react' },
+      { name: 'Web Audio API', icon: 'audio' },
+      { name: 'Supabase', icon: 'supabase' },
+      { name: 'Framer Motion', icon: 'motion' },
+      { name: 'Vite', icon: 'vite' },
+    ],
+    image: '/assets/swarhub-home.png',
+    link: 'https://github.com/VivekGowda-BN/Swarhub',
+    live: 'https://swarhub.vercel.app',
+  },
+  {
     id: 'quantum',
-    index: '01',
     title: 'Quantum',
     subtitle: 'RV University Physics & Quantum Computing Club',
     description:
@@ -24,25 +40,7 @@ const PROJECTS = [
     link: 'https://github.com/VivekGowda-BN/Quantum',
   },
   {
-    id: 'git-music',
-    index: '02',
-    title: 'Git Music',
-    subtitle: 'Version Control for Musical Ideas',
-    description:
-      'Audio idea-management platform to record, analyze with AI, and version sketches with Git branching.',
-    stack: [
-      { name: 'React', icon: 'react' },
-      { name: 'Node.js', icon: 'node' },
-      { name: 'Llama 3', icon: 'ai' },
-      { name: 'WaveSurfer', icon: 'audio' },
-      { name: 'Python', icon: 'python' },
-    ],
-    image: '/assets/gitmusic.webp',
-    link: 'https://github.com/VivekGowda-BN/Git-Music',
-  },
-  {
     id: 'shaadi-math',
-    index: '03',
     title: 'SHAADI.MATH',
     subtitle: '3D Satirical Dowry & Alimony Calculator',
     description:
@@ -59,7 +57,6 @@ const PROJECTS = [
   },
   {
     id: 'portfolio',
-    index: '04',
     title: 'Portfolio Website',
     subtitle: 'Interactive Creative Engineering Portfolio',
     description:
@@ -111,16 +108,10 @@ function renderTechIcon(icon) {
           <path d="M11.9 2c-3.1 0-5 .6-5 2.5v1.9h5v.6H4.4C2.5 7 2 8.9 2 12c0 3 1.2 5 3.8 5h1.6v-2.2c0-2.2 1.9-4 4.1-4h3.8V8.9c0-2.3-2.1-6.9-3.4-6.9zm-2.2 1.6c.4 0 .8.3.8.8s-.4.8-.8.8-.8-.3-.8-.8.4-.8.8-.8zm7.3 5.5v2.2c0 2.2-1.9 4-4.1 4H9.1v1.9c0 2.3 2.1 6.9 3.4 6.9 3.1 0 5-.6 5-2.5v-1.9h-5v-.6h7.5c1.9 0 2.4-1.9 2.4-5 0-3-1.2-5-3.8-5h-1.6zm-2.2 11.7c-.4 0-.8-.3-.8-.8s.4-.8.8-.8.8.3.8.8-.4.8-.8.8z" />
         </svg>
       );
-    case 'node':
+    case 'supabase':
       return (
         <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-          <path d="M12 2l9 5.2v10.4L12 23l-9-5.4V7.2L12 2zm0 2.3L5 8.3v7.3l7 4.1 7-4.1V8.3l-7-4z" />
-        </svg>
-      );
-    case 'ai':
-      return (
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-          <path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2zm6 14l1.2 2.8L22 20l-2.8 1.2L18 24l-1.2-2.8L14 20l2.8-1.2L18 16z" />
+          <path d="M13 1 2 15h9v8L22 9h-9z" />
         </svg>
       );
     case 'audio':
@@ -206,15 +197,19 @@ export default function Projects() {
         {/* ── Compact Pamidor Projects List ── */}
         <div className="pamidor-showcase" role="region" aria-label="Projects List">
           <ul className="pamidor-showcase__list">
-            {PROJECTS.map((project) => {
+            {PROJECTS.map((project, index) => {
               const isHovered = hoveredProjectId === project.id;
 
               return (
                 <li key={project.id}>
                   <div
                     className={`pamidor-project-item ${isHovered ? 'is--expanded' : 'is--collapsed'}`}
-                    onMouseEnter={() => setHoveredProjectId(project.id)}
-                    onMouseLeave={() => setHoveredProjectId(null)}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === 'mouse') setHoveredProjectId(project.id);
+                    }}
+                    onPointerLeave={(event) => {
+                      if (event.pointerType === 'mouse') setHoveredProjectId(null);
+                    }}
                     onClick={() =>
                       setHoveredProjectId(isHovered ? null : project.id)
                     }
@@ -223,10 +218,16 @@ export default function Projects() {
                     <div className="pamidor-project-item__header">
                       <div className="pamidor-project-item__title-wrap">
                         <span className="pamidor-project-item__number">
-                          [{project.index}]
+                          [{String(index + 1).padStart(2, '0')}]
                         </span>
                         <h3 className="pamidor-project-item__name">
-                          {project.title}
+                          <button
+                            type="button"
+                            aria-expanded={isHovered}
+                            aria-controls={`${project.id}-details`}
+                          >
+                            {project.title}
+                          </button>
                         </h3>
                         <span className="pamidor-project-item__subtitle-tag">
                           {project.subtitle}
@@ -257,7 +258,7 @@ export default function Projects() {
                     </div>
 
                     {/* ── Compact Expandable Body ── */}
-                    <div className="pamidor-project-item__body">
+                    <div id={`${project.id}-details`} className="pamidor-project-item__body" inert={!isHovered}>
                       <div className="pamidor-project-item__grid">
                         {/* Left: Info */}
                         <div className="pamidor-project-item__info">
@@ -275,17 +276,16 @@ export default function Projects() {
                             ))}
                           </div>
 
-                          {/* “Live” Button (Replaced GitHub button) */}
                           <div className="pamidor-action-wrap">
                             <a
-                              href={project.link}
+                              href={project.live ?? project.link}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="pamidor-live-btn"
                               onClick={(e) => e.stopPropagation()}
-                              aria-label={`Open Live project for ${project.title}`}
+                              aria-label={`Open ${project.title} ${project.live ? 'live' : 'on GitHub'}`}
                             >
-                              <span>Live</span>
+                              <span>{project.live ? 'Live' : 'GitHub'}</span>
                               <svg
                                 width="12"
                                 height="12"
@@ -308,7 +308,7 @@ export default function Projects() {
                         {/* Right: Small, tight screenshot with no dead vertical space */}
                         <div className="pamidor-project-item__visual">
                           <a
-                            href={project.link}
+                            href={project.live ?? project.link}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="pamidor-cover-card"
