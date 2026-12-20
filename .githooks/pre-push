@@ -1,0 +1,52 @@
+#!/bin/sh
+set -eu
+
+stop() {
+  echo "Push blocked: $*" >&2
+  exit 1
+}
+
+scanner="$(git rev-parse --git-common-dir)/tools/gitleaks/gitleaks.exe"
+if [ ! -x "$scanner" ]; then
+  scanner=gitleaks
+fi
+
+# Git supplies one line per ref. Keep this stream separate from child processes.
+exec 3<&0 </dev/null
+checked=false
+while read -r local_ref local_oid remote_ref remote_oid <&3; do
+  case "$local_oid" in *[!0]*) ;; *) continue ;; esac  # deletion
+  [ "$(git rev-parse "$local_oid^{commit}")" = "$(git rev-parse HEAD)" ] ||
+    stop "Check out $local_ref before pushing so the checks cover that commit."
+
+  case "$remote_oid" in
+    *[!0]*)
+      range="$remote_oid..$local_oid"
+      git diff --check "$remote_oid" "$local_oid"
+      ;;
+    *)
+      range="$local_oid"
+      git show --format= --check "$local_oid"
+      ;;
+  esac
+
+  # Include intermediate commits, even if the files were subsequently deleted.
+  paths=$(git log -m --format= --name-only --no-renames --diff-filter=ACMT "$range")
+  if [ -n "$paths" ]; then
+    if printf '%s\n' "$paths" | git check-ignore --no-index --stdin >/dev/null; then
+      stop "Outgoing history contains ignored files. Review $range."
+    else
+      [ "$?" -eq 1 ] || stop "Could not check ignored paths."
+    fi
+  fi
+  "$scanner" git --redact --no-banner --log-opts="--diff-merges=first-parent $range" .
+  checked=true
+done
+
+[ "$checked" = true ] || exit 0
+state=$(git status --porcelain)
+[ -z "$state" ] || stop "The worktree must be clean to validate HEAD."
+npm run lint
+npm test --if-present
+npm run build
+"$scanner" dir --redact --no-banner dist
