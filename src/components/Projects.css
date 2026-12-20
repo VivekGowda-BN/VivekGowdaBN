@@ -466,3 +466,34 @@
     max-width: 240px;
   }
 }
+
+@media (width < 600px) {
+  .pamidor-project-item {
+    /* Let the expanded row's negative margins extend equally on both sides. */
+    width: auto;
+    text-align: center;
+  }
+
+  .pamidor-project-item__header,
+  .pamidor-project-item__grid,
+  .pamidor-project-item__info {
+    align-items: center;
+  }
+
+  .pamidor-project-item__title-wrap,
+  .pamidor-stack-row {
+    justify-content: center;
+  }
+
+  .pamidor-project-item__title-wrap {
+    gap: 8px 12px;
+  }
+
+  .pamidor-project-item__subtitle-tag {
+    flex-basis: 100%;
+  }
+
+  .pamidor-project-item__visual {
+    max-width: 380px;
+  }
+}

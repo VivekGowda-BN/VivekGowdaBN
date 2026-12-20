@@ -269,3 +269,25 @@
     font-size: 0.625rem;
   }
 }
+
+@media (width < 600px) {
+  .hero {
+    overflow: clip;
+  }
+
+  .hero__bottom-bar {
+    /* Follow the name's top offset and scaled SVG height while the tags fade. */
+    position: sticky;
+    top: calc(max(65px, 8dvh) + 6vw + clamp(20px, 4dvh, 36px));
+    bottom: auto;
+    align-self: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .hero__subject-container {
+    max-height: calc(100% - 204px);
+  }
+}

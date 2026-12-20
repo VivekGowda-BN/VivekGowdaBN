@@ -370,3 +370,27 @@
     height: 38px;
   }
 }
+
+@media (width < 600px) {
+  .about__grid {
+    gap: 0;
+  }
+
+  .about__text-col {
+    display: contents;
+  }
+
+  .about__label-wrap,
+  .about__heading {
+    order: -1;
+  }
+
+  .about__heading {
+    margin-bottom: 24px;
+  }
+
+  .about__image-col {
+    padding-left: 0;
+    margin-bottom: 24px;
+  }
+}

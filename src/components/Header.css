@@ -366,3 +366,12 @@
     height: 10.9px;
   }
 }
+
+@media (width < 370px) {
+  .header-sticky-name {
+    /* Reserve room for both links and the header gutters when docked. */
+    width: calc(100% - 210px);
+    height: auto;
+    aspect-ratio: 338 / 23;
+  }
+}
