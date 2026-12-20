@@ -1,7 +1,18 @@
 # Portfolio checkpoint
 
-**Last task:** Updated the phone layout below 600px. The browser tab title
-is now `Vivek Gowda BN` at every size. See `AGENTS.md` for setup.
+**Last task:** Updated `public/assets/Resume.pdf` only for the résumé request.
+`graphify query "Header Footer" --depth 1` locates both links to the same PDF.
+It lists SwarHub, Quantum, ML-NIDS, MCPcop and the portfolio. SangitHub is under
+GoodWinsun experience. The site's Selected Projects list is independent.
+
+**Checks:** Confirmed a single page, selectable text, eight links, project
+order and safe margins. For ML-NIDS, check the repository's preprocessing
+report and implementation as well as its older README.
+
+## Phone layout
+
+The phone layout applies below 600px. The browser tab title is
+`Vivek Gowda BN` at every size. See `AGENTS.md` for setup.
 
 - `graphify query "Hero Header" --depth 1`: `Hero.css` stacks the role and
   location below the animated name. `Header.css` reserves space for the links
