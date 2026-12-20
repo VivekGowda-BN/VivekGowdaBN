@@ -30,7 +30,7 @@ This portfolio is a creative development showcase engineered with a luxury edito
 It balances typography (**Funnel Display** & **Montserrat**), physics-based cursor interactions, custom SVG paint masking shaders, and GPU-accelerated motion systems into a seamless single-page experience.
 
 <p align="center">
-  <a href="public/assets/readme-preview.jpg">
+  <a href="public/assets/readme-preview.jpg.png">
     <img
       src="public/assets/readme-preview.jpg.png"
       alt="Vivek Gowda BN portfolio preview"
@@ -63,7 +63,8 @@ It balances typography (**Funnel Display** & **Montserrat**), physics-based curs
 
 ### 4. Selected Work (Compact Project Drawer)
 - High-contrast project rows built on deep blue canvas.
-- Hovering any item expands a smooth drawer revealing project snapshots, tech stack chips, and live links without clutter.
+- [SwarHub](https://swarhub.vercel.app) leads the list, followed by Quantum, SHAADI.MATH and the portfolio.
+- Hover over a project or activate its title by touch or keyboard to see the screenshot, technologies and links.
 
 ### 5. Experience (3D Interactive TiltedCards)
 - **Front Face**: Custom imagery, bold role typography, company name, and stylized numeric badges (`01` / `02`).
@@ -75,7 +76,7 @@ It balances typography (**Funnel Display** & **Montserrat**), physics-based curs
 
 ### 7. Contact ("Open The Door")
 - Full-screen ambient sky/cloud background video.
-- Deep night glassmorphism inquiry card with interactive form inputs.
+- The form sends contact details to a Vercel function at `/api/contact`. It validates submissions and forwards them through FormSubmit to a fixed inbox. If confirmation fails, visitors can open a prefilled email instead.
 
 ---
 
@@ -119,6 +120,12 @@ npm run dev
 ```
 
 Visit `http://localhost:5173` in your browser.
+
+For the full form flow, use `vercel dev` with the Vercel CLI. The Vite
+development and preview servers only serve the frontend. Run `npm test` to
+check validation, forwarding and error handling without sending email.
+If you fork this project, change the site and recipient in `api/contact.js`
+and the contact links in the UI, then activate FormSubmit from your own inbox.
 
 ### 4. Production build
 

@@ -1,15 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
 import './Contact.css';
 
+const inbox = 'vivekgowdabn444@gmail.com';
+
 export default function Contact() {
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    reason: 'Freelance project',
-    message: '',
-  });
-  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success'
+  const [sender, setSender] = useState('');
+  const [status, setStatus] = useState('idle');
+  const [draft, setDraft] = useState('');
+  const sending = status === 'sending';
   const sectionRef = useRef(null);
   const cardRef = useRef(null);
 
@@ -57,32 +55,32 @@ export default function Contact() {
     };
   }, []);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormState((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formState.name || !formState.email) return;
+    if (sending) return;
+    const fields = Object.fromEntries(new FormData(e.currentTarget));
+    const body = `${fields.message}\n\n${fields.name}\n${fields.email}\n${fields.phone}`;
+    setDraft(`mailto:${inbox}?subject=${encodeURIComponent(fields.reason)}&body=${encodeURIComponent(body)}`);
 
     setStatus('sending');
-
-    // Simulate reliable dispatch with confirmation
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields),
+        keepalive: true,
+        signal: AbortSignal.timeout(125000),
+      });
+      if (!response.ok || (await response.json()).sent !== true) {
+        setStatus('error');
+        return;
+      }
+      setSender(fields.name.trim());
+      setDraft('');
       setStatus('success');
-    }, 1000);
-  };
-
-  const handleReset = () => {
-    setStatus('idle');
-    setFormState({
-      name: '',
-      email: '',
-      phone: '',
-      reason: 'Freelance project',
-      message: '',
-    });
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -130,35 +128,34 @@ export default function Contact() {
           <div className="contact__subtext-row">
             <span className="contact__subtext-label">Or just write:</span>
             <a
-              href="mailto:vivekgowdabn444@gmail.com"
+              href={`mailto:${inbox}`}
               className="contact__email-link"
-              aria-label="Email vivekgowdabn444@gmail.com directly"
             >
-              vivekgowdabn444@gmail.com
+              {inbox}
             </a>
           </div>
 
           {/* Form State: Success or Form Fields */}
           {status === 'success' ? (
-            <div className="contact__success-state">
+            <div className="contact__success-state" role="status">
               <div className="contact__success-badge">
                 <span className="contact__success-check">✓</span>
-                <span>DETAILS DELIVERED</span>
+                <span>MESSAGE SENT</span>
               </div>
-              <h3 className="contact__success-title">Thank you, {formState.name}!</h3>
+              <h3 className="contact__success-title">Thank you, {sender}!</h3>
               <p className="contact__success-desc">
-                Your message has been sent directly to Vivek Gowda BN. A response will land in your inbox soon.
+                Your message is on its way. I’ll reply to the email address you provided.
               </p>
               <div className="contact__success-actions">
                 <button
                   type="button"
                   className="contact__reset-btn"
-                  onClick={handleReset}
+                  onClick={() => setStatus('idle')}
                 >
                   <span>Send another message</span>
                 </button>
                 <a
-                  href="mailto:vivekgowdabn444@gmail.com"
+                  href={`mailto:${inbox}`}
                   className="contact__direct-mailto"
                 >
                   Write directly via email ↗
@@ -166,7 +163,13 @@ export default function Contact() {
               </div>
             </div>
           ) : (
-            <form className="contact__form" onSubmit={handleSubmit} noValidate>
+            <form
+              className="contact__form"
+              onSubmit={handleSubmit}
+              onChange={() => { if (status === 'error') setStatus('idle'); }}
+              aria-busy={sending}
+            >
+              <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
               {/* Row 1: NAME & EMAIL */}
               <div className="contact__form-grid contact__form-grid--2col">
                 <div className="contact__field">
@@ -180,8 +183,9 @@ export default function Contact() {
                     required
                     placeholder="Your full name"
                     autoComplete="name"
-                    value={formState.name}
-                    onChange={handleChange}
+                    pattern=".*\S.*"
+                    maxLength={100}
+                    disabled={sending}
                     className="contact__input"
                   />
                 </div>
@@ -198,8 +202,9 @@ export default function Contact() {
                     placeholder="name@company.com"
                     autoComplete="email"
                     inputMode="email"
-                    value={formState.email}
-                    onChange={handleChange}
+                    pattern=".+@.+\..+"
+                    maxLength={254}
+                    disabled={sending}
                     className="contact__input"
                   />
                 </div>
@@ -218,8 +223,8 @@ export default function Contact() {
                     placeholder="+91 98765 43210"
                     autoComplete="tel"
                     inputMode="tel"
-                    value={formState.phone}
-                    onChange={handleChange}
+                    maxLength={40}
+                    disabled={sending}
                     className="contact__input"
                   />
                 </div>
@@ -232,8 +237,7 @@ export default function Contact() {
                     <select
                       id="lead-reason"
                       name="reason"
-                      value={formState.reason}
-                      onChange={handleChange}
+                      disabled={sending}
                       className="contact__select"
                     >
                       <option value="Freelance project">Freelance project</option>
@@ -272,8 +276,9 @@ export default function Contact() {
                     type="text"
                     required
                     placeholder="A few words"
-                    value={formState.message}
-                    onChange={handleChange}
+                    pattern=".*\S.*"
+                    maxLength={3000}
+                    disabled={sending}
                     className="contact__input"
                   />
                 </div>
@@ -283,12 +288,11 @@ export default function Contact() {
               <div className="contact__submit-row">
                 <button
                   type="submit"
-                  disabled={status === 'sending'}
+                  disabled={sending}
                   className="contact__submit-btn"
-                  aria-label="Send Details"
                 >
                   <span className="contact__submit-btn-text">
-                    {status === 'sending' ? 'Sending Details...' : 'Send Details'}
+                    {sending ? 'Sending Details…' : 'Send Details'}
                   </span>
                   <svg
                     className="contact__submit-icon"
@@ -303,20 +307,26 @@ export default function Contact() {
                 </button>
 
                 <p className="contact__helper-note" aria-live="polite">
-                  No spam. A real reply, usually the same day.
+                  {sending ? 'Confirmation can take up to two minutes. No need to resend.' : 'I usually reply the same day.'}
                 </p>
               </div>
 
-              {/* Small helper text below button */}
+              {status === 'error' && (
+                <p role="alert">
+                  Delivery couldn’t be confirmed. Your message may already be on its way. You can also{' '}
+                  <a href={draft} className="contact__privacy-link">open it in your email app</a>.
+                </p>
+              )}
+
               <div className="contact__privacy-row">
                 <p className="contact__privacy-note">
-                  Sent details land in my inbox and nowhere else —{' '}
+                  This form uses FormSubmit to email me. You can also{' '}
                   <a
-                    href="mailto:vivekgowdabn444@gmail.com"
+                    href={`mailto:${inbox}`}
                     className="contact__privacy-link"
                   >
                     write directly
-                  </a>
+                  </a>.
                 </p>
               </div>
             </form>
