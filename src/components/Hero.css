@@ -66,8 +66,7 @@
   align-items: flex-end;
   justify-content: center;
   width: 100%;
-  max-width: 1040px;
-  height: clamp(460px, 66vh, 670px);
+  height: 68%;
   pointer-events: none;
 }
 
@@ -75,7 +74,7 @@
   width: auto;
   height: 100%;
   max-height: 100%;
-  max-width: min(92vw, 780px);
+  max-width: 92vw;
   object-fit: contain;
   object-position: bottom center;
   display: block;
@@ -207,6 +206,24 @@
 }
 
 /* ── Responsive ─────────────────────────────── */
+@media (min-width: 1440px) and (min-height: 900px) {
+  .hero__stool-badge {
+    bottom: 1.2vh;
+    scale: clamp(1, calc(100vh / 900px), 2);
+    transform-origin: bottom left;
+  }
+
+  .hero__bottom-bar {
+    padding-inline: 2vw;
+    bottom: 3vh;
+  }
+
+  .hero__pill-text,
+  .hero__location-text {
+    font-size: clamp(0.75rem, 0.8vw, 1.25rem);
+  }
+}
+
 @media (max-width: 991px) {
   .hero__bottom-bar {
     padding: 0 16px;

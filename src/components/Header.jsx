@@ -39,11 +39,13 @@ export default function Header() {
 
   useEffect(() => {
     let scrollTriggerInstance = null;
+    let disposed = false;
     let cleanupButtons = [];
 
     const initHeaderMotion = async () => {
       const gsapModule = await import('gsap');
       const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+      if (disposed) return;
       const gsap = gsapModule.default || gsapModule.gsap || gsapModule;
       gsap.registerPlugin(ScrollTrigger);
 
@@ -51,6 +53,7 @@ export default function Header() {
       const el = nameRef.current;
       if (el) {
         const calcAndAnimate = () => {
+          scrollTriggerInstance?.kill();
           gsap.set(el, { clearProps: 'transform' });
 
           const rect = el.getBoundingClientRect();
@@ -58,9 +61,8 @@ export default function Header() {
           const winH = window.innerHeight;
           const isMobile = winW < 768;
 
-          // Desired width of the headline over the portrait in the hero
-          // Slightly reduced for refined balance while preserving strong impact
-          const desiredHeroWidth = Math.min(winW * (isMobile ? 0.88 : 0.84), 1220);
+          // Keep the laptop proportions on large screens and leave room on ultrawide displays.
+          const desiredHeroWidth = isMobile ? winW * 0.88 : Math.min(winW * 0.84, winH * 2);
           const startScale = Math.max(desiredHeroWidth / rect.width, 1.0);
 
           // Desired coordinates in the hero (positioned cleanly in upper hero)
@@ -70,10 +72,6 @@ export default function Header() {
           // Coordinate offsets from fixed docked top-left (rect.left, rect.top)
           const startX = heroCenterX - rect.left - (rect.width * startScale) / 2;
           const startY = heroTop - rect.top;
-
-          if (scrollTriggerInstance) {
-            scrollTriggerInstance.kill();
-          }
 
           const tween = gsap.fromTo(
             el,
@@ -110,7 +108,7 @@ export default function Header() {
           scrollTriggerInstance = tween.scrollTrigger;
         };
 
-        setTimeout(calcAndAnimate, 60);
+        calcAndAnimate();
         window.addEventListener('resize', calcAndAnimate);
         cleanupButtons.push(() => window.removeEventListener('resize', calcAndAnimate));
       }
@@ -207,6 +205,7 @@ export default function Header() {
     initHeaderMotion();
 
     return () => {
+      disposed = true;
       cleanupButtons.forEach((fn) => fn && fn());
       if (scrollTriggerInstance) scrollTriggerInstance.kill();
     };
