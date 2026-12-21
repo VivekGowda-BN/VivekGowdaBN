@@ -33,3 +33,16 @@ test('initial HTML identifies the person and includes the actual portfolio befor
   assert.ok(body.includes('id="work"') && body.includes('MCPcop'))
   assert.ok(body.includes('href="/assets/Resume.pdf"'))
 })
+
+test('Search Console verification is present once in the static head when configured', async () => {
+  const previous = process.env.GOOGLE_SITE_VERIFICATION
+  try {
+    process.env.GOOGLE_SITE_VERIFICATION = 'example_only-test'
+    const html = await portfolioHtml.transformIndexHtml(await read('index.html'))
+    assert.equal(html.match(/name="google-site-verification"/g)?.length, 1)
+    assert.ok(html.split('</head>')[0].includes('name="google-site-verification" content="example_only-test"'))
+  } finally {
+    if (previous === undefined) delete process.env.GOOGLE_SITE_VERIFICATION
+    else process.env.GOOGLE_SITE_VERIFICATION = previous
+  }
+})

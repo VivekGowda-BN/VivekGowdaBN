@@ -12,10 +12,17 @@ export const portfolioHtml = {
     const root = '<div id="root"></div>'
     if (!html.includes(root)) throw new Error('Missing portfolio root')
 
+    // Only the production deployment should verify the owner's Search Console account.
+    const verification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
+    if (verification) {
+      if (!/^[\w-]+$/.test(verification)) throw new Error('Invalid Google verification tag content')
+      html = html.replace('</head>', `<meta name="google-site-verification" content="${verification}" />\n  </head>`)
+    }
+
     const vite = await createServer({
       configFile: false,
       appType: 'custom',
-      server: { middlewareMode: true, hmr: false, watch: null },
+      server: { middlewareMode: true, hmr: false, ws: false, watch: null },
       optimizeDeps: { noDiscovery: true, include: [] },
     })
     try {

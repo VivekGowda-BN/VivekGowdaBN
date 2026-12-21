@@ -1,6 +1,11 @@
 # Portfolio checkpoint
 
-**Last task:** Made the portfolio crawlable before JavaScript runs.
+**Last task:** Added the Google Search Console ownership tag to the static
+head via Vercel production configuration. Keep `GOOGLE_SITE_VERIFICATION`
+set after verification. Use `graphify explain portfolio-html.js`.
+
+## Search visibility
+
 `graphify query "App Header" --depth 1` locates the page and name heading.
 `scripts/portfolio-html.js` renders the React tree at build time and
 `src/main.jsx` hydrates it. Keep `index.html`, `public/robots.txt` and
