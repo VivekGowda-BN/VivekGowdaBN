@@ -1,7 +1,11 @@
 # Portfolio checkpoint
 
-**Last task:** Updated the second About paragraph to describe past sports
-experience. Both Experience card backs now use the Selected Work blue
+**Last task:** Updated `P2_WORDS` in `About.jsx` to read “I've played
+volleyball competitively and enjoy other sports.” Use `graphify explain About.jsx`.
+
+## Experience
+
+Both Experience card backs use the Selected Work blue
 (`#2A4093`). On narrow phones the cards grow to fit the text.
 
 `graphify query "About TiltedCard" --depth 1` locates the paragraph and card

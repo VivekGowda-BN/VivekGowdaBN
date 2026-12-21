@@ -15,7 +15,7 @@ const P1_WORDS =
     .split(/\s+/);
 
 const P2_WORDS =
-  "Outside tech, I'm an athlete at heart. I've played volleyball competitively and enjoyed cricket and other sports as well. Music fuels me, I'm a big F1 fan, and photography helps me slow down and capture the world."
+  "Outside tech, I'm an athlete at heart. I've played volleyball competitively and enjoy other sports. Music fuels me, I'm a big F1 fan, and photography helps me slow down and capture the world."
     .split(/\s+/);
 
 /* ─────────────────────────────────────────────────────────
