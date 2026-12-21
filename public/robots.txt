@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vivekgowdabn.vercel.app/sitemap.xml

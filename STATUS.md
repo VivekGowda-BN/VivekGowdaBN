@@ -1,7 +1,15 @@
 # Portfolio checkpoint
 
-**Last task:** Updated `P2_WORDS` in `About.jsx` to read “I've played
-volleyball competitively and enjoy other sports.” Use `graphify explain About.jsx`.
+**Last task:** Made the portfolio crawlable before JavaScript runs.
+`graphify query "App Header" --depth 1` locates the page and name heading.
+`scripts/portfolio-html.js` renders the React tree at build time and
+`src/main.jsx` hydrates it. Keep `index.html`, `public/robots.txt` and
+`public/sitemap.xml` aligned with `https://vivekgowdabn.vercel.app/`.
+
+`npm test` covers the sitemap, profile metadata and rendered content.
+Chrome checks covered 320–1920px and a JavaScript-disabled visit. Vercel
+generates the IndexNow verification file at build time. Google Search
+Console requires access to the owner's verified URL-prefix property.
 
 ## Experience
 

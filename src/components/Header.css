@@ -54,6 +54,7 @@
 
 /* ── Transforming Sticky Name SVG ───────────── */
 .header-sticky-name {
+  margin: 0;
   position: fixed;
   top: 18px;
   left: clamp(18px, 2vw, 28px);
@@ -76,6 +77,21 @@
   -webkit-backface-visibility: hidden;
   /* Force integer pixel snapping once animation settles at scale:1 */
   transform: translateZ(0);
+}
+
+.header-sticky-name a {
+  width: 100%;
+  height: 100%;
+}
+
+/* Text equivalent of the hand-drawn name for screen readers. */
+.header-sticky-name span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .hero-name-svg {

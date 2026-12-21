@@ -165,6 +165,7 @@ export default function Contact() {
           ) : (
             <form
               className="contact__form"
+              method="post"
               onSubmit={handleSubmit}
               onChange={() => { if (status === 'error') setStatus('idle'); }}
               aria-busy={sending}

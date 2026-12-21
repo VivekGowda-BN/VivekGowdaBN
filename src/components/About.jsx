@@ -11,7 +11,7 @@ const BUTTON_PATH_D =
    Content paragraphs (exact wording requested)
 ───────────────────────────────────────────────────────── */
 const P1_WORDS =
-  "I'm Vivek, an engineering student majoring in AI & Data Science with a minor in Financial Economics. As an AI enthusiast who loves solving problems, I enjoy DSA, clean frontend design, and building meaningful systems. Photography keeps me curious beyond code."
+  "I'm Vivek Gowda BN, an engineering student at RV University in Bengaluru. I'm majoring in AI & Data Science with a minor in Financial Economics. As an AI enthusiast who loves solving problems, I enjoy DSA, clean frontend design, and building meaningful systems. Photography keeps me curious beyond code."
     .split(/\s+/);
 
 const P2_WORDS =
@@ -411,6 +411,7 @@ export default function About() {
                   {/* BW layer — hidden by default, appears on hover (z-index 2) */}
                   <img
                     src="/assets/AboutBW.webp"
+                    loading="lazy"
                     onError={(e) => {
                       e.currentTarget.src = '/assets/about-img-bw.jpg';
                     }}
@@ -420,6 +421,7 @@ export default function About() {
                   {/* Color layer — visible by default (z-index 1) */}
                   <img
                     src="/assets/AboutColor.jpeg"
+                    loading="lazy"
                     onError={(e) => {
                       e.currentTarget.src = '/assets/about-img.jpeg';
                     }}
@@ -436,6 +438,7 @@ export default function About() {
                           alt=""
                           width={240}
                           className="about__trail-img"
+                          fetchPriority="low"
                         />
                       </div>
                     ))}

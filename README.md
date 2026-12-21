@@ -2,6 +2,8 @@
 
 # Vivek Gowda BN — Portfolio & Creative Engineering
 
+[Visit Vivek Gowda BN’s portfolio](https://vivekgowdabn.vercel.app/)
+
 <p align="center">
   <strong>A high-performance creative development portfolio featuring bespoke 3D motion design, Lenis smooth scrolling, SVG paint transitions, and responsive micro-interactions.</strong>
 </p>
@@ -154,7 +156,7 @@ portfolio/
 ├── public/
 │   ├── assets/                 # Portraits, project imagery, trail photos
 │   │   ├── readme-hero.jpg     # README hero preview image
-│   │   ├── hero-subject-2x.png # Background-less portrait (2× Lanczos upscaled)
+│   │   ├── vivek-gowda-bn.webp # Optimized portrait with transparency
 │   │   └── ...
 │   ├── favicon.png             # VG monogram favicon
 │   └── icons.svg

@@ -227,14 +227,9 @@ export default function Header() {
     >
       <div className="header__inner">
         {/* Transforming Sticky Name: Custom SVG from /assets/vivek-name.svg */}
-        <div
-          ref={nameRef}
-          className="header-sticky-name"
-          onClick={scrollToTop}
-          role="button"
-          tabIndex={0}
-          aria-label="Vivek Gowda BN — Back to top"
-        >
+        <h1 ref={nameRef} className="header-sticky-name">
+          <a href="#hero" onClick={scrollToTop} title="Back to top">
+          <span>Vivek Gowda BN</span>
           <svg
             className="hero-name-svg"
             viewBox="0 0 338 23"
@@ -257,7 +252,8 @@ export default function Header() {
             <path d="M25.7903 17.808V1.008H27.5663V17.808H25.7903Z" fill="currentColor"/>
             <path d="M7.44 17.808L0 1.008H1.92L8.88 16.824H7.824L14.832 1.008H16.632L9.192 17.808H7.44Z" fill="currentColor"/>
           </svg>
-        </div>
+          </a>
+        </h1>
 
         {/* Top Right: Alejandro HA button-007 (GitHub dark & Resume blue) */}
         <div className="header__nav-buttons">

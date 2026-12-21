@@ -270,7 +270,7 @@ export default function Hero() {
       <div ref={trailContainerRef} aria-hidden="true" className="hero__trail-wrap">
         {TRAIL_IMAGES.map((src, idx) => (
           <div key={idx} className="hero__trail-item">
-            <img src={src} alt="" width={240} className="hero__trail-img" />
+            <img src={src} alt="" width={240} fetchPriority="low" className="hero__trail-img" />
           </div>
         ))}
       </div>
@@ -279,7 +279,10 @@ export default function Hero() {
       <div ref={subjectContainerRef} className="hero__subject-container">
         <img
           ref={subjectRef}
-          src="/assets/hero-subject-2x.png"
+          src="/assets/vivek-gowda-bn.webp"
+          width={966}
+          height={1530}
+          fetchPriority="high"
           alt="Vivek Gowda BN"
           className="hero__subject-img"
         />

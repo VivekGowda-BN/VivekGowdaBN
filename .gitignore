@@ -36,6 +36,7 @@ Content.md
 
 # WebScraper, notes & text files
 *.txt
+!/public/robots.txt
 *.scrape
 *.scraper
 *.extracted
