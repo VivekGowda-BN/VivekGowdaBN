@@ -215,8 +215,6 @@ export default function TiltedCard({
               BACK OF CARD
              ════════════════════════════════════════════════ */}
           <div className="tilted-card__face tilted-card__face--back">
-            <div className="tilted-card__back-bg" />
-
             <div className="tilted-card__content tilted-card__content--back">
               {/* Top Row: Number + Company link + Flip icon */}
               <div className="tilted-card__top">

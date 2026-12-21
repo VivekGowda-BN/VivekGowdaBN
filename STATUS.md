@@ -1,6 +1,16 @@
 # Portfolio checkpoint
 
-**Last task:** Replaced SHAADI.MATH with MCPcop in slot 03 of Selected Work.
+**Last task:** Updated the second About paragraph to describe past sports
+experience. Both Experience card backs now use the Selected Work blue
+(`#2A4093`). On narrow phones the cards grow to fit the text.
+
+`graphify query "About TiltedCard" --depth 1` locates the paragraph and card
+markup. See `TiltedCard.css` for the back face and mobile sizing. Verified
+both flips and returns in Chrome at 320, 390, 768, 1024 and 1440px.
+
+## Selected Work
+
+MCPcop replaced SHAADI.MATH in slot 03 of Selected Work.
 `graphify query "Projects" --depth 1` locates the list in `Projects.jsx`.
 `public/assets/mcpcop-home.webp` comes from `docs/images/home.webp` in
 the MCPcop README. The project link opens GitHub; Live and the screenshot
