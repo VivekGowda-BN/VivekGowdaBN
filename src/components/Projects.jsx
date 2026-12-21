@@ -40,20 +40,21 @@ const PROJECTS = [
     link: 'https://github.com/VivekGowda-BN/Quantum',
   },
   {
-    id: 'shaadi-math',
-    title: 'SHAADI.MATH',
-    subtitle: '3D Satirical Dowry & Alimony Calculator',
+    id: 'mcpcop',
+    title: 'MCPcop',
+    subtitle: 'Security Checks for AI Coding Agents',
     description:
-      'Satirical calculator critiquing outdated matrimonial customs using interactive 3D physics.',
+      'Audit MCP servers and plugins, pick skills for a task, and estimate token usage.',
     stack: [
-      { name: 'Three.js', icon: 'threejs' },
+      { name: 'Next.js', icon: 'nextjs' },
       { name: 'React', icon: 'react' },
-      { name: 'WebGL', icon: 'webgl' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'Python', icon: 'python' },
       { name: 'Tailwind CSS', icon: 'tailwind' },
-      { name: 'Framer Motion', icon: 'motion' },
     ],
-    image: '/assets/shaadimath.png',
-    link: 'https://github.com/VivekGowda-BN/Shaadi.Math',
+    image: '/assets/mcpcop-home.webp',
+    link: 'https://github.com/VivekGowda-BN/mcpcop',
+    live: 'https://mcpcop.vercel.app',
   },
   {
     id: 'portfolio',
@@ -124,19 +125,18 @@ function renderTechIcon(icon) {
           <line x1="20" y1="10" x2="20" y2="14" />
         </svg>
       );
-    case 'threejs':
+    case 'nextjs':
       return (
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-          <line x1="12" y1="22.08" x2="12" y2="12" />
+          <circle cx="12" cy="12" r="10" />
+          <path d="M8 16V8l10 12M16 8v5" />
         </svg>
       );
-    case 'webgl':
+    case 'typescript':
       return (
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <polygon points="12 2 22 20 2 20" />
-          <line x1="12" y1="2" x2="12" y2="20" />
+          <rect x="2" y="2" width="20" height="20" rx="2" />
+          <path d="M6 10h6m-3 0v8m10-7c-1-2-5-1.5-5 .8 0 2.5 5 1.5 5 4.2 0 2.4-4 2.8-5 1" />
         </svg>
       );
     case 'motion':

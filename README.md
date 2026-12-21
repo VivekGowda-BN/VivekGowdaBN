@@ -63,7 +63,7 @@ It balances typography (**Funnel Display** & **Montserrat**), physics-based curs
 
 ### 4. Selected Work (Compact Project Drawer)
 - High-contrast project rows built on deep blue canvas.
-- [SwarHub](https://swarhub.vercel.app) leads the list, followed by Quantum, SHAADI.MATH and the portfolio.
+- [SwarHub](https://swarhub.vercel.app) leads the list, followed by Quantum, [MCPcop](https://mcpcop.vercel.app) and the portfolio.
 - Hover over a project or activate its title by touch or keyboard to see the screenshot, technologies and links.
 
 ### 5. Experience (3D Interactive TiltedCards)

@@ -1,6 +1,13 @@
 # Portfolio checkpoint
 
-**Last task:** Updated `public/assets/Resume.pdf` only for the résumé request.
+**Last task:** Replaced SHAADI.MATH with MCPcop in slot 03 of Selected Work.
+`graphify query "Projects" --depth 1` locates the list in `Projects.jsx`.
+`public/assets/mcpcop-home.webp` comes from `docs/images/home.webp` in
+the MCPcop README. The project link opens GitHub; Live and the screenshot
+open the deployed app. The drawer styles and behavior are unchanged.
+
+## Résumé
+
 `graphify query "Header Footer" --depth 1` locates both links to the same PDF.
 It lists SwarHub, Quantum, ML-NIDS, MCPcop and the portfolio. SangitHub is under
 GoodWinsun experience. The site's Selected Projects list is independent.
